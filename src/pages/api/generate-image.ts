@@ -34,7 +34,12 @@ export const POST: APIRoute = async ({ request }) => {
       styleModifier = ", vibrant 3D animated film style children's Bible scene, Pixar Disney inspired warm cinematic lighting, joyful expressive friendly characters, kid-safe smooth render";
     }
 
-    const fullPrompt = `${prompt}${styleModifier}, respectful joyful biblical children's art, completely kid-safe, high quality, no text, no words, no letters`;
+    // Strict Human & Character Anatomical Guardrail:
+    // Prevents chopped forearms/hands, floating extra arms behind giants, or creepy proportions
+    const anatomyGuard =
+      "strictly anatomically correct complete human and animal proportions, every person has exactly two complete full-length arms ending in natural hands with five fingers, two legs, full unbroken limbs, no chopped or missing hands, no severed forearms, no extra hands or third arm appearing behind any character or giant, no floating limbs, natural joyful non-creepy faces";
+
+    const fullPrompt = `${prompt}${styleModifier}, ${anatomyGuard}, respectful joyful biblical children's art, completely kid-safe, full-bleed storybook scene, high quality, no text, no words, no letters, no borders`;
 
     const IMAGE_MODELS = [
       "@cf/black-forest-labs/flux-1-schnell",

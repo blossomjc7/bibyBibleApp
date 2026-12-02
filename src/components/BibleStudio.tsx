@@ -16,7 +16,9 @@ import {
   Copy,
   Check,
   X,
-  Clock
+  Clock,
+  Wand2,
+  Star
 } from 'lucide-react';
 import { BIBLE_CATEGORIES, ART_STYLES, type ArtStyle } from '../lib/ai/bible-stories';
 import type { GeneratedBibleStory } from '../lib/ai/bible-engine';
@@ -627,10 +629,47 @@ export default function BibleStudio() {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                  {/* Left: Illustration Frame */}
-                  <div className="rounded-3xl overflow-hidden border border-black/10 bg-white/80 aspect-square flex flex-col items-center justify-center relative shadow-inner">
+                  {/* Left: Illustration Frame with Floating Bottom-Right Re-paint Button */}
+                  <div className="rounded-3xl overflow-hidden border-2 border-amber-300/70 bg-white/80 aspect-square flex flex-col items-center justify-center relative shadow-md group">
                     {page.imageUrl ? (
-                      <img src={page.imageUrl} alt={page.chapterTitle} className="w-full h-full object-cover" />
+                      <>
+                        <img src={page.imageUrl} alt={page.chapterTitle} className="w-full h-full object-cover" />
+
+                        {/* Bottom-Left: Select as Full-Bleed Book Cover Background */}
+                        <button
+                          type="button"
+                          onClick={() => setStory({ ...story, coverImageUrl: page.imageUrl })}
+                          className={`absolute bottom-3 left-3 px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-lg backdrop-blur-xs transition-all cursor-pointer ${
+                            (story.coverImageUrl || story.pages.find((p) => p.imageUrl)?.imageUrl) === page.imageUrl
+                              ? 'bg-amber-500 text-white'
+                              : 'bg-white/90 hover:bg-white text-amber-950'
+                          }`}
+                          title="Use this illustration as the full-bleed background for the PDF Book Cover"
+                        >
+                          <Star className="w-3.5 h-3.5 fill-current" />
+                          <span>
+                            {(story.coverImageUrl || story.pages.find((p) => p.imageUrl)?.imageUrl) === page.imageUrl
+                              ? 'Book Cover'
+                              : 'Set as Cover'}
+                          </span>
+                        </button>
+
+                        {/* Bottom-Right: Exact bibyApp-style Floating Dark Re-paint Button */}
+                        <button
+                          type="button"
+                          onClick={handleGenerateImage}
+                          disabled={generatingImage}
+                          className="absolute bottom-3 right-3 px-4 py-2 rounded-xl bg-stone-900/90 hover:bg-black text-white text-xs font-extrabold flex items-center gap-1.5 shadow-lg backdrop-blur-xs transition-all cursor-pointer disabled:opacity-60"
+                          title="Generate a fresh new version of this illustration"
+                        >
+                          {generatingImage ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Wand2 className="w-3.5 h-3.5" />
+                          )}
+                          <span>{generatingImage ? 'Painting...' : 'Re-paint'}</span>
+                        </button>
+                      </>
                     ) : (
                       <div className="p-6 text-center max-w-xs">
                         <ImageIcon className="w-12 h-12 mx-auto opacity-30 mb-3" />
@@ -647,22 +686,11 @@ export default function BibleStudio() {
                     )}
                   </div>
 
-                  {/* Right: 2-Line Narrative Text + Prayer on Final Page */}
+                  {/* Right: 2-Line Narrative Text + Prayer */}
                   <div className="space-y-6">
                     <div className="text-xl sm:text-2xl leading-relaxed font-semibold whitespace-pre-line">
                       {page.narrativeText}
                     </div>
-
-                    {page.imageUrl && (
-                      <button
-                        onClick={handleGenerateImage}
-                        disabled={generatingImage}
-                        className="px-4 py-2 rounded-xl bg-black/5 hover:bg-black/10 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Paintbrush className="w-3.5 h-3.5" />
-                        <span>{generatingImage ? 'Repainting...' : 'Repaint Illustration'}</span>
-                      </button>
-                    )}
 
                     {/* Bedtime Prayer & Talk Box */}
                     <div className="rounded-2xl bg-white/75 border border-black/10 p-4 space-y-2">

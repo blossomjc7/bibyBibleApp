@@ -29,55 +29,74 @@ export function generateBible32PageEbook(story: GeneratedBibleStory) {
   const year = new Date().getFullYear();
   const chapters = story.pages.slice(0, 12);
 
-  // Page 1: Front Cover
-  doc.setFillColor(255, 250, 235);
-  doc.rect(0, 0, S, S, "F");
-  doc.setDrawColor(180, 83, 9);
-  doc.setLineWidth(0.06);
-  doc.roundedRect(0.35, 0.35, S - 0.7, S - 0.7, 0.25, 0.25, "S");
+  // Clean subtitle: strictly remove any "For [Child]" or "Dedicated to..." text from cover
+  let cleanSubtitle = story.subtitle || `A Heartwarming Bible Adventure of ${story.bibleTopic}`;
+  cleanSubtitle = cleanSubtitle
+    .replace(/\s*[-–—:]\s*For\s+.*$/i, "")
+    .replace(/\s+for\s+.*$/i, "")
+    .replace(/\s*[-–—:]\s*Dedicated\s+.*$/i, "")
+    .replace(/\s*\(Dedicated\s+.*\)$/i, "")
+    .trim();
 
-  doc.setFillColor(217, 119, 6);
-  doc.roundedRect(S / 2 - 1.6, 0.62, 3.2, 0.36, 0.18, 0.18, "F");
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.text(`${story.scriptureRef.toUpperCase()}  •  AGES ${story.targetAge}`, S / 2, 0.85, { align: "center" });
-
-  doc.setTextColor(69, 26, 3);
-  doc.setFontSize(22);
-  const titleLines = doc.splitTextToSize(story.title, S - 1.4);
-  doc.text(titleLines, S / 2, 1.4, { align: "center" });
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(11);
-  doc.setTextColor(120, 53, 15);
-  doc.text(doc.splitTextToSize(story.subtitle, S - 1.8), S / 2, 2.05, { align: "center" });
-
-  // Cover Art Frame
-  doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(217, 119, 6);
-  doc.setLineWidth(0.03);
-  doc.roundedRect(1.5, 2.45, 5.5, 4.45, 0.2, 0.2, "FD");
-  const firstArt = chapters.find((p) => p.imageUrl)?.imageUrl;
-  if (firstArt) {
-    safeAddImage(doc, firstArt, 1.6, 2.55, 5.3, 4.25);
+  // =============================================================
+  // PAGE 1: FULL-BLEED FRONT COVER (FROSTED OVERLAY, ZERO BORDERS, NO DEDICATION)
+  // =============================================================
+  const coverArt = (story as any).coverImageUrl || chapters.find((p) => p.imageUrl)?.imageUrl;
+  if (coverArt) {
+    // Full-bleed edge-to-edge background covering the entire 8.5" x 8.5" cover
+    safeAddImage(doc, coverArt, 0, 0, S, S);
   } else {
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(14);
-    doc.setTextColor(180, 83, 9);
-    doc.text(story.bibleTopic, S / 2, 4.55, { align: "center" });
-    doc.setFont("helvetica", "italic");
-    doc.setFontSize(10.5);
-    doc.text(doc.splitTextToSize(story.memoryVerse, 4.6), S / 2, 5.05, { align: "center" });
+    // Warm sunlit golden fallback background (no funny borders)
+    doc.setFillColor(254, 243, 199);
+    doc.rect(0, 0, S, S, "F");
   }
 
-  doc.setTextColor(69, 26, 3);
+  // Semi-translucent frosted glass panels (opacity 0.84) matching Pinterest-style cover design
+  try {
+    const gStateFrost = (doc as any).GState ? new (doc as any).GState({ opacity: 0.84 }) : null;
+    if (gStateFrost) (doc as any).setGState(gStateFrost);
+  } catch {
+    // fallback if GState unavailable
+  }
+
+  // Top frosted rounded banner for Title + Subtitle
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(0.95, 0.7, S - 1.9, 1.42, 0.24, 0.24, "F");
+
+  // Bottom frosted rounded pill for Author Credit ONLY (no dedication on cover!)
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(S / 2 - 1.85, S - 1.02, 3.7, 0.54, 0.16, 0.16, "F");
+
+  // Restore full opacity for crisp high-contrast typography
+  try {
+    const gStateOpaque = (doc as any).GState ? new (doc as any).GState({ opacity: 1.0 }) : null;
+    if (gStateOpaque) (doc as any).setGState(gStateOpaque);
+  } catch {
+    // fallback
+  }
+
+  // Cover Main Title (Bold espresso brown at top)
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(12);
-  doc.text(`Written by ${story.authorName}`, S / 2, 7.35, { align: "center" });
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.text(`Dedicated with love to ${story.childName}`, S / 2, 7.68, { align: "center" });
+  doc.setFontSize(22);
+  doc.setTextColor(58, 22, 4);
+  const titleLines = doc.splitTextToSize(story.title, S - 2.3);
+  doc.text(titleLines, S / 2, titleLines.length > 1 ? 1.15 : 1.28, {
+    align: "center",
+    lineHeightFactor: 1.18
+  });
+
+  // Cover Subtitle (Clean italic amber — no child dedication)
+  doc.setFont("helvetica", "italic");
+  doc.setFontSize(11);
+  doc.setTextColor(180, 83, 9);
+  const subY = titleLines.length > 1 ? 1.82 : 1.78;
+  doc.text(doc.splitTextToSize(cleanSubtitle, S - 2.3)[0] || "", S / 2, subY, { align: "center" });
+
+  // Cover Bottom Author Credit ONLY (Dedication lives exclusively on Page 4)
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11.5);
+  doc.setTextColor(92, 34, 10);
+  doc.text(`Written by ${story.authorName}`, S / 2, S - 0.69, { align: "center" });
 
   // Page 2: Title Page
   doc.addPage([S, S]);

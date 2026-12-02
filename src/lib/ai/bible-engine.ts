@@ -36,6 +36,7 @@ export interface GeneratedBibleStory {
   artStyle: ArtStyle;
   backgroundColor: string;
   fontFamily: string;
+  coverImageUrl?: string;
   pages: BibleStoryPage[];
   modelUsed: string;
 }
@@ -190,15 +191,16 @@ CRITICAL RULES:
    - "chapterTitle": Catchy 2 to 5 word chapter title.
    - "narrativeText": STRICTLY AT MOST 2 LINES of text (1 to 2 bite-sized sentences).
    - "illustrationPrompt": Detailed, respectful, joyful children's book illustration prompt in "${chosenStyle}" style incorporating the consistent visual anchor: "${preset.visualAnchor}". Keep all scenes warm, bright, and kid-safe (never violent or frightening).
+   - ANATOMY RULE: Always compose full complete figures with exactly two complete arms ending in natural hands — never cut off arms at the elbow and never place extra hands or limbs behind characters or giants.
 4. Also provide:
    - "scriptureRef": Exact Bible reference (e.g., "${preset.scriptureRef}").
    - "memoryVerse": Short kid-friendly Bible memory verse with reference.
    - "bedtimePrayer": A sweet 2-sentence bedtime prayer mentioning "${child}".
    - "discussionQuestions": Array of 3 warm parent-child bedtime talk questions.
-5. Output ONLY valid JSON matching this exact structure:
+5. Output ONLY valid JSON matching this exact structure (NOTE: Keep "subtitle" focused purely on the Bible theme — DO NOT include "For [Child]" or "Dedicated to" in the subtitle):
 {
   "title": "Warm catchy storybook title",
-  "subtitle": "A Children's Bible Adventure of ${preset.moralHeart}",
+  "subtitle": "A Heartwarming Bible Adventure of ${preset.moralHeart}",
   "scriptureRef": "${preset.scriptureRef}",
   "memoryVerse": "${preset.memoryVerse}",
   "bedtimePrayer": "Dear God, ...",
