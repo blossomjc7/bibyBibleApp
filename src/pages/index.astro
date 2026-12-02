@@ -4,6 +4,7 @@ import BibleStudio from '../components/BibleStudio';
 import MiniSandbox from '../components/MiniSandbox';
 import MembershipModal from '../components/MembershipModal';
 import PricingPlans from '../components/PricingPlans';
+import LegalFooterModals from '../components/LegalFooterModals';
 import { Sparkles, Wand2, Download, Paintbrush } from 'lucide-react';
 ---
 
@@ -159,6 +160,7 @@ import { Sparkles, Wand2, Download, Paintbrush } from 'lucide-react';
 				<a href="https://bibycoloring.csaonlineshop.com" class="hover:underline">🖍️ bibyColoring Studio</a>
 				<a href="https://csaonlineshop.gumroad.com" target="_blank" rel="noreferrer" class="hover:underline">Official Store</a>
 			</div>
+			<LegalFooterModals client:load />
 			<p>© {new Date().getFullYear()} bibyBible. All rights reserved. Premium print & worldwide doorstep delivery.</p>
 		</div>
 	</footer>
