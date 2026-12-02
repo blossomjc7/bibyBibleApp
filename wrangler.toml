@@ -1,0 +1,13 @@
+name = "bibybible"
+compatibility_date = "2026-11-29"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "bibybible-db"
+database_id = "3dc13ac0-2a4e-4f50-85a6-724fb1143821"
+
+# Cloudflare Workers AI binding for free illustrations & LLM fallback
+[ai]
+binding = "AI"

@@ -1,0 +1,29 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "bibyBible | Personalized Children's Bible Storybooks & 32-Page KDP Studio",
+	description = "Create personalized 32-page children's Bible picture books — David & Goliath, Joseph in Egypt, Daniel in the Lions' Den, Noah's Ark, and the Miracles of Jesus for Ages 3-5, 4-8, and 9-12."
+} = Astro.props;
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		<!-- Gumroad Overlay JS for seamless in-app purchasing -->
+		<script src="https://gumroad.com/js/gumroad.js" async></script>
+	</head>
+	<body class="min-h-screen bg-[#FFFDF7] text-amber-950 antialiased selection:bg-amber-200 selection:text-amber-900">
+		<slot />
+	</body>
+</html>
