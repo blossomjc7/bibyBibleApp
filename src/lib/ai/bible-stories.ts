@@ -1,6 +1,8 @@
 /**
- * Children's Bible Story Catalog — 30+ Classic Old & New Testament Stories
- * Organized across 6 Categories with Scripture Reference, Memory Verse & Kid-Friendly Visual Anchor.
+ * Children's Bible Story Catalog — 25+ Classic Old & New Testament Stories
+ * Every story includes a STRICT Ancient Biblical Wardrobe & Character Consistency Anchor
+ * (locked hair, eye color, identical tunic cut & sleeve length, twisted brown hemp rope waist cord,
+ *  and ancient sandals — zero modern buckles, zippers, or backpacks).
  */
 
 export interface BibleStoryPreset {
@@ -34,8 +36,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "1 Samuel 17",
         memoryVerse: "When I am afraid, I put my trust in You. — Psalm 56:3",
         moralHeart: "Courage & Trusting God",
-        setting: "Sunlit Valley of Elah with rolling green hills and a clear sparkling brook",
-        visualAnchor: "young shepherd boy David with curly brown hair, warm gentle smile, simple cream linen tunic and woven leather sling, carrying five smooth river pebbles"
+        setting: "Sunlit Valley of Elah in ancient Israel with rolling green hills and a clear sparkling brook",
+        visualAnchor: "young shepherd boy David with curly dark brown hair and warm dark brown eyes, wearing the EXACT same ancient knee-length short-sleeved cream woven linen tunic with a simple plain round neckline (never sleeveless, never fringed hem), tied around his waist with a single twisted brown hemp rope cord (no modern buckle belt, no backpack), small ancient leather pebble pouch at his hip and simple ancient brown sandals"
       },
       {
         id: "daniel-lions",
@@ -43,8 +45,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Daniel 6",
         memoryVerse: "My God sent His angel, and He shut the mouths of the lions. — Daniel 6:22",
         moralHeart: "Faithful Prayer & God's Protection",
-        setting: "Peaceful golden-lit stone chamber in Babylon with gentle sleeping lions and glowing angelic light",
-        visualAnchor: "kind faithful Daniel in a royal blue and gold robe praying peacefully with gentle eyes surrounded by calm sleepy golden lions"
+        setting: "Peaceful golden-lit ancient stone chamber in Babylon with gentle sleeping lions and glowing angelic light",
+        visualAnchor: "kind faithful Daniel with neat dark brown hair and warm brown eyes, wearing the EXACT same ancient full-length long-sleeved royal blue woven linen robe with a simple cream woven shawl draped over one shoulder, tied at the waist with a twisted brown rope cord (no modern belt), and simple ancient sandals"
       },
       {
         id: "fiery-furnace",
@@ -52,8 +54,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Daniel 3",
         memoryVerse: "The Lord is with me; I will not be afraid. — Psalm 118:6",
         moralHeart: "Standing Firm with God",
-        setting: "Ancient Babylon golden courtyard with soft shimmering miraculous protective light",
-        visualAnchor: "three brave cheerful young friends in colorful ancient woven tunics standing peacefully together surrounded by warm golden heavenly light"
+        setting: "Ancient Babylon sunlit courtyard surrounded by soft shimmering miraculous golden protective light",
+        visualAnchor: "three brave cheerful young Hebrew friends with dark curly hair and brown eyes, each wearing the EXACT same matching ancient knee-length short-sleeved woven linen tunics (in cream, olive, and soft ochre) tied around the waist with simple twisted brown hemp rope cords and ancient leather sandals"
       },
       {
         id: "queen-esther",
@@ -61,8 +63,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Esther 4–7",
         memoryVerse: "Perhaps you have come to your royal position for such a time as this. — Esther 4:14",
         moralHeart: "Bravery & Speaking Up for Others",
-        setting: "Sunlit Persian palace garden with blooming rose arches and marble pillars",
-        visualAnchor: "graceful young Queen Esther with kind expressive eyes, delicate golden crown, and soft pastel royal shawl"
+        setting: "Sunlit ancient Persian palace garden with blooming rose arches and warm stone pillars",
+        visualAnchor: "graceful young Queen Esther with long wavy dark hair and kind dark brown eyes, wearing the EXACT same modest ancient long-sleeved cream and soft teal woven linen gown tied at the waist with a golden woven sash cord, a delicate golden headband crown, and ancient sandals"
       },
       {
         id: "joshua-jericho",
@@ -70,8 +72,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Joshua 6",
         memoryVerse: "Be strong and courageous. Do not be afraid, for the Lord your God is with you. — Joshua 1:9",
         moralHeart: "Obedience & Joyful Faith",
-        setting: "Warm sunlit desert plains outside the tall stone city of Jericho under bright blue skies",
-        visualAnchor: "courageous leader Joshua wearing a warm sand-colored cloak holding a joyful curved ram's horn trumpet"
+        setting: "Warm sunlit ancient desert plains outside the tall stone walls of Jericho under bright blue skies",
+        visualAnchor: "courageous faithful Joshua with dark brown hair, short neat beard, and warm brown eyes, wearing the EXACT same ancient knee-length short-sleeved sand-colored woven linen tunic tied at the waist with a twisted brown hemp rope cord, a plain olive woven shoulder cloak, and ancient leather sandals"
       },
       {
         id: "gideon-torches",
@@ -79,8 +81,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Judges 7",
         memoryVerse: "The Lord is my light and my salvation. — Psalm 27:1",
         moralHeart: "God Uses Small Things",
-        setting: "Starry evening hillside lit by hundreds of warm glowing clay lanterns",
-        visualAnchor: "humble young Gideon smiling warmly holding a clay jar glowing with gentle golden lantern light under starry skies"
+        setting: "Starry ancient Israelite hillside lit by warm glowing clay jars and torches",
+        visualAnchor: "humble young Gideon with dark brown hair and warm brown eyes, wearing the EXACT same ancient knee-length short-sleeved warm tan woven linen tunic tied neatly at the waist with a twisted brown rope cord, holding an ancient clay jar glowing with soft golden light, wearing ancient sandals"
       }
     ]
   },
@@ -96,8 +98,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Genesis 37–45",
         memoryVerse: "God was with him and rescued him from all his troubles. — Acts 7:9–10",
         moralHeart: "Forgiveness & God's Good Plan",
-        setting: "Golden sunlit lands of Canaan and Egypt with palm trees, grain storehouses, and gentle rivers",
-        visualAnchor: "young Joseph with a joyful warm smile wearing a vibrant multicolored striped woven coat"
+        setting: "Golden sunlit ancient lands of Canaan and Egypt with palm trees, woven tents, stone grain storehouses, and gentle rivers",
+        visualAnchor: "young Joseph with wavy dark brown hair and warm brown eyes, wearing the EXACT same ancient long-sleeved cream woven linen tunic beneath his vibrant multicolored hand-woven striped ancient coat (warm gold, blue, terracotta, and green stripes) tied at the waist with a simple twisted brown hemp rope cord and ancient leather sandals"
       },
       {
         id: "noahs-ark",
@@ -105,8 +107,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Genesis 6–9",
         memoryVerse: "I have set My rainbow in the clouds as a sign of My promise. — Genesis 9:13",
         moralHeart: "Obedience & God's Promises",
-        setting: "A cozy grand wooden ark floating on gentle calm waters beneath a brilliant glowing rainbow",
-        visualAnchor: "kind grandfatherly Noah with a fluffy white beard, warm woven tunic, smiling beside pairs of adorable friendly animals like giraffes, elephants, and doves"
+        setting: "Grand ancient hand-built wooden ark floating on calm sparkling waters beneath a radiant rainbow",
+        visualAnchor: "kind grandfatherly Noah with a fluffy white beard and warm dark eyes, wearing the EXACT same ancient full-length long-sleeved warm oatmeal linen tunic tied at the waist with a thick twisted brown hemp rope cord, brown woven wool vest-cloak, and ancient sandals"
       },
       {
         id: "moses-red-sea",
@@ -114,8 +116,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Exodus 14",
         memoryVerse: "Stand firm and you will see the deliverance the Lord will bring you. — Exodus 14:13",
         moralHeart: "Trusting God When Things Look Impossible",
-        setting: "Sparkling turquoise sea parted into gentle towering crystalline waves revealing a dry sandy path",
-        visualAnchor: "gentle wise Moses in a warm desert cloak holding a wooden shepherd's staff under a sunlit sky"
+        setting: "Sparkling turquoise ancient sea parted into towering gentle waves revealing a dry sandy path",
+        visualAnchor: "gentle wise Moses with silver-white beard and kind brown eyes, wearing the EXACT same ancient long-sleeved cream woven linen robe and warm terracotta woven desert cloak tied at the waist with a twisted brown rope cord, holding a simple carved wooden shepherd staff, wearing ancient sandals"
       },
       {
         id: "baby-moses",
@@ -123,8 +125,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Exodus 2",
         memoryVerse: "He will command His angels concerning you to guard you in all your ways. — Psalm 91:11",
         moralHeart: "God Watches Over Little Ones",
-        setting: "Calm sunlit Nile riverbank lined with soft green reeds, lotus flowers, and dragonflies",
-        visualAnchor: "peaceful smiling baby Moses tucked snugly inside a cozy woven reed basket floating safely among green river reeds while big sister Miriam watches lovingly"
+        setting: "Calm sunlit ancient Nile riverbank lined with tall green papyrus reeds and blooming lotus flowers",
+        visualAnchor: "peaceful smiling baby Moses wrapped snugly in a soft cream woven linen swaddle cloth inside a woven papyrus reed basket, watched lovingly by big sister Miriam wearing the EXACT same ancient short-sleeved soft blue woven linen tunic tied with a brown hemp rope cord"
       },
       {
         id: "jonah-fish",
@@ -132,8 +134,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Jonah 1–3",
         memoryVerse: "In my distress I called to the Lord, and He answered me. — Jonah 2:2",
         moralHeart: "Second Chances & Listening to God",
-        setting: "Sparkling blue sea with a giant gentle smiling whale-fish swimming toward a sunny sandy shore",
-        visualAnchor: "Jonah in a simple traveler's tunic praying with a grateful smile beside a giant friendly round-eyed ocean fish"
+        setting: "Sparkling ancient Mediterranean sea with a giant gentle round-eyed whale-fish swimming toward a sunny sandy shore",
+        visualAnchor: "Jonah with curly brown hair, short beard, and warm brown eyes, wearing the EXACT same ancient knee-length short-sleeved cream woven linen tunic tied at the waist with a twisted brown hemp rope cord and simple ancient sandals"
       },
       {
         id: "creation-7-days",
@@ -141,8 +143,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Genesis 1–2",
         memoryVerse: "In the beginning God created the heavens and the earth. — Genesis 1:1",
         moralHeart: "Wonder & Gratitude for God's World",
-        setting: "Radiant sunlit garden bursting with swirling stars, bright sun, sparkling oceans, blooming flowers, and joyful baby animals",
-        visualAnchor: "a glowing golden storybook landscape filled with gentle baby lions, butterflies, rainbows, and sparkling stars celebrating Creation"
+        setting: "Radiant untouched ancient Garden of Eden bursting with sunlit rivers, blooming wildflowers, gentle baby animals, and starry skies",
+        visualAnchor: "a glowing golden ancient Eden storybook landscape filled with gentle baby lions, lambs, butterflies, rainbows, and sparkling stars celebrating God's Creation"
       }
     ]
   },
@@ -158,8 +160,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Luke 2",
         memoryVerse: "Today in the town of David a Savior has been born to you. — Luke 2:11",
         moralHeart: "God's Greatest Gift of Love",
-        setting: "Cozy glowing Bethlehem stable under a brilliant radiant star with soft lambs and twinkling skies",
-        visualAnchor: "peaceful newborn Baby Jesus wrapped snugly in soft cream cloth resting in a wooden manger with gentle Mary, Joseph, and fluffy little sheep"
+        setting: "Cozy sunlit-and-starlit ancient Bethlehem stone stable beneath a brilliant golden star with fluffy lambs",
+        visualAnchor: "peaceful newborn Baby Jesus wrapped in a soft cream linen cloth resting in a simple ancient wooden manger beside gentle Mary in the EXACT same modest ancient pale blue woven shawl and cream tunic, and kind Joseph in an ancient brown woven linen tunic tied with a brown hemp rope cord"
       },
       {
         id: "jesus-calms-storm",
@@ -167,8 +169,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Mark 4:35–41",
         memoryVerse: "Even the wind and the waves obey Him! — Mark 4:41",
         moralHeart: "Peace Over Fear",
-        setting: "Wooden fishing boat on the Sea of Galilee as swirling waves turn into a calm golden mirror beneath peaceful skies",
-        visualAnchor: "warm compassionate Jesus in a clean white robe and soft blue sash standing peacefully on a wooden boat calming the sparkling waters"
+        setting: "Ancient wooden Galilee fishing boat on sparkling waters turning calm beneath golden skies",
+        visualAnchor: "warm compassionate Jesus with shoulder-length dark brown hair, neat beard, and gentle brown eyes, wearing the EXACT same ancient full-length long-sleeved cream woven linen robe with a simple soft blue woven sash tied cleanly at the waist and ancient leather sandals"
       },
       {
         id: "feeding-5000",
@@ -176,8 +178,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "John 6:1–14",
         memoryVerse: "God loves a cheerful giver. — 2 Corinthians 9:7",
         moralHeart: "Generosity & Sharing",
-        setting: "Sunny green hillside overlooking the Sea of Galilee dotted with cheerful families picnicking",
-        visualAnchor: "smiling little boy offering a woven basket holding five golden bread loaves and two silver fish to kind compassionate Jesus"
+        setting: "Sunny ancient green hillside overlooking the Sea of Galilee dotted with cheerful families",
+        visualAnchor: "smiling young ancient Israelite boy with curly brown hair and brown eyes wearing the EXACT same ancient knee-length short-sleeved tan woven linen tunic tied with a twisted brown hemp rope cord, offering a small woven basket with five round barley loaves and two fish to kind Jesus in a cream woven linen robe"
       },
       {
         id: "zacchaeus-tree",
@@ -185,8 +187,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Luke 19:1–10",
         memoryVerse: "For the Son of Man came to seek and to save the lost. — Luke 19:10",
         moralHeart: "Kindness & A Changed Heart",
-        setting: "Sunny Jericho village street shaded by a grand leafy sycamore tree",
-        visualAnchor: "small cheerful Zacchaeus perched happily on a leafy sycamore branch waving down to kind smiling Jesus below"
+        setting: "Sunny ancient Jericho village street shaded by a grand leafy sycamore tree",
+        visualAnchor: "small cheerful Zacchaeus with curly dark hair and bright brown eyes wearing the EXACT same ancient short-sleeved olive green woven linen tunic tied at the waist with a twisted brown hemp rope cord and ancient leather sandals"
       },
       {
         id: "jesus-children",
@@ -194,8 +196,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Mark 10:13–16",
         memoryVerse: "Let the little children come to Me, for the kingdom of God belongs to such as these. — Mark 10:14",
         moralHeart: "Every Child is Treasured by God",
-        setting: "Warm sunlit olive grove filled with wildflowers and laughing children",
-        visualAnchor: "warm smiling Jesus sitting gently on a mossy stone surrounded by joyful children holding wildflowers"
+        setting: "Warm sunlit ancient olive grove filled with blooming wildflowers and stone paths",
+        visualAnchor: "warm smiling Jesus wearing the EXACT same ancient full-length cream woven linen robe with a soft blue woven sash and ancient sandals, seated peacefully among joyful children in simple ancient woven linen tunics tied with brown rope cords"
       }
     ]
   },
@@ -211,8 +213,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Luke 10:25–37",
         memoryVerse: "Love your neighbor as yourself. — Mark 12:31",
         moralHeart: "Compassion & Helping Anyone in Need",
-        setting: "Warm winding dusty hillside road between Jerusalem and Jericho with a friendly little donkey",
-        visualAnchor: "kind caring traveler in a warm striped tunic gently helping a neighbor beside a sweet little gray donkey"
+        setting: "Warm winding ancient dusty hillside road between Jerusalem and Jericho with olive trees",
+        visualAnchor: "kind caring Samaritan traveler with warm brown eyes wearing the EXACT same ancient knee-length short-sleeved striped ochre and cream woven linen tunic tied at the waist with a twisted brown hemp rope cord and ancient leather sandals, accompanied by a sweet little gray donkey"
       },
       {
         id: "lost-sheep",
@@ -220,8 +222,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Luke 15:3–7",
         memoryVerse: "The Lord is my shepherd, I lack nothing. — Psalm 23:1",
         moralHeart: "God Never Stops Loving & Finding Us",
-        setting: "Rolling emerald meadows dotted with wildflowers at golden sunset",
-        visualAnchor: "gentle loving shepherd smiling joyfully carrying one tiny fluffy white lamb safely on his shoulders"
+        setting: "Rolling ancient sunlit green meadows dotted with wildflowers at golden sunset",
+        visualAnchor: "gentle loving shepherd with curly dark hair and warm brown eyes wearing the EXACT same ancient knee-length short-sleeved cream woven linen tunic tied at the waist with a twisted brown hemp rope cord, carrying a wooden crook and a tiny fluffy white lamb"
       },
       {
         id: "wise-builder",
@@ -229,8 +231,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Matthew 7:24–27",
         memoryVerse: "The Lord is my rock, my fortress and my deliverer. — Psalm 18:2",
         moralHeart: "Building Life on God's Truth",
-        setting: "Cozy stone cottage standing bright and steady on a high sunlit rocky cliff beside a sparkling stream",
-        visualAnchor: "cheerful wise builder smiling proudly outside a cozy sturdy stone cottage perched safely on solid rock as a rainbow appears"
+        setting: "Cozy ancient stone cottage standing steady on a sunlit rocky cliff beside a sparkling stream",
+        visualAnchor: "cheerful wise ancient builder with brown hair and kind eyes wearing the EXACT same ancient short-sleeved warm tan woven linen tunic tied at the waist with a twisted brown hemp rope cord and ancient leather sandals"
       },
       {
         id: "mustard-seed",
@@ -238,8 +240,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Matthew 13:31–32",
         memoryVerse: "If you have faith as small as a mustard seed, nothing will be impossible. — Matthew 17:20",
         moralHeart: "Little Faith Grows Big",
-        setting: "Vibrant sunlit garden where a tiny golden seed sprouts into a grand shady tree full of singing birds",
-        visualAnchor: "curious smiling child holding a tiny golden seed beside a huge blooming garden tree full of cheerful little bluebirds"
+        setting: "Vibrant sunlit ancient village garden where a tiny golden seed sprouts into a grand shady tree full of singing birds",
+        visualAnchor: "curious smiling child with brown eyes wearing the EXACT same ancient short-sleeved cream woven linen tunic tied at the waist with a twisted brown hemp rope cord and ancient sandals, admiring a tiny golden seed beside a huge blooming garden tree"
       },
       {
         id: "prodigal-son",
@@ -247,8 +249,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Luke 15:11–32",
         memoryVerse: "Give thanks to the Lord, for He is good; His love endures forever. — Psalm 107:1",
         moralHeart: "Unconditional Love & Forgiveness",
-        setting: "Warm sunlit country homestead with flowering hills and a festive family celebration table",
-        visualAnchor: "joyful loving father running down a sunny path with open arms to give a warm welcome-home hug"
+        setting: "Warm sunlit ancient hillside stone homestead with olive trees and a joyful family welcome table",
+        visualAnchor: "joyful loving father with warm brown eyes and gray-flecked beard wearing the EXACT same ancient full-length long-sleeved warm cream and burgundy woven linen robe tied with a twisted brown hemp rope cord and ancient sandals"
       }
     ]
   },
@@ -264,8 +266,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Galatians 5:22–23",
         memoryVerse: "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control. — Galatians 5:22–23",
         moralHeart: "Growing Kindness & Love Daily",
-        setting: "Magical sunlit orchard where friendly woodland friends tend blooming fruit trees",
-        visualAnchor: "sweet little lamb and cheerful dove tending a glowing sunlit orchard full of golden apples, peaches, and flowers"
+        setting: "Sunlit ancient orchard garden with stone pathways and blooming fruit trees",
+        visualAnchor: "sweet fluffy white lamb and cheerful white dove tending a glowing sunlit ancient orchard full of golden figs, olives, pomegranates, and flowers"
       },
       {
         id: "bedtime-psalm-23",
@@ -273,8 +275,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Psalm 23",
         memoryVerse: "In peace I will lie down and sleep, for You alone, Lord, make me dwell in safety. — Psalm 4:8",
         moralHeart: "Peaceful Sleep & God's Gentle Care",
-        setting: "Quiet starlit green pasture beside still shimmering waters under a soft glowing crescent moon",
-        visualAnchor: "cozy little fluffy white lamb resting peacefully in soft green grass beneath twinkling bedtime stars and gentle moonlight"
+        setting: "Quiet starlit ancient green pasture beside still shimmering waters under a soft glowing crescent moon",
+        visualAnchor: "cozy fluffy white little lamb resting peacefully in soft green grass beneath twinkling bedtime stars while a gentle shepherd in an ancient cream woven linen tunic with brown rope waist cord keeps watch"
       },
       {
         id: "thankful-heart",
@@ -282,8 +284,8 @@ export const BIBLE_CATEGORIES: BibleCategory[] = [
         scriptureRef: "Luke 17:11–19",
         memoryVerse: "Give thanks in all circumstances. — 1 Thessalonians 5:18",
         moralHeart: "Saying Thank You to God",
-        setting: "Bright sunlit village square blooming with olive trees and golden morning light",
-        visualAnchor: "joyful grateful traveler running back with a radiant smile and arms raised in happy thanksgiving"
+        setting: "Bright sunlit ancient village square lined with olive trees and warm limestone homes",
+        visualAnchor: "joyful grateful ancient traveler with warm brown eyes wearing the EXACT same ancient knee-length short-sleeved tan woven linen tunic tied at the waist with a twisted brown hemp rope cord and ancient sandals"
       }
     ]
   }

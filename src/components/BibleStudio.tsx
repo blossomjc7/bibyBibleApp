@@ -133,6 +133,7 @@ export default function BibleStudio() {
         body: JSON.stringify({
           prompt: page.illustrationPrompt,
           style: story.artStyle || artStyle,
+          characterWardrobeAnchor: story.characterWardrobeAnchor || '',
           pageId: `${story.id}_p${page.pageNumber}`
         }),
       });
@@ -613,6 +614,25 @@ export default function BibleStudio() {
             </span>
           </div>
 
+          {/* Locked Character & Ancient Biblical Wardrobe Prompt Node (Applied to All 12 Chapters & Every Re-paint) */}
+          <div className="bg-white/95 border border-amber-200 rounded-3xl p-4 sm:p-5 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                <span>👘 Locked Character & Ancient Biblical Wardrobe Prompt Node</span>
+              </label>
+              <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                🔒 Auto-applied to all 12 pages & Re-paints
+              </span>
+            </div>
+            <textarea
+              rows={2}
+              value={story.characterWardrobeAnchor || ''}
+              onChange={(e) => setStory({ ...story, characterWardrobeAnchor: e.target.value })}
+              className="w-full p-3 rounded-2xl border border-amber-200 bg-amber-50/40 text-xs text-amber-950 font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Describe the exact ancient tunic cut, twisted brown rope waist cord, hair & eye color to keep identical on every page..."
+            />
+          </div>
+
           {/* Story Spread */}
           {(() => {
             const page = story.pages[currentPage];
@@ -766,7 +786,7 @@ export default function BibleStudio() {
               Your free daily illustration quota has been reached and automatically resets at midnight UTC. Your 12-chapter Bible storybook, Memory Verse, and Bedtime Prayer are completely safe!
             </p>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2.5">
               {story && (
                 <button
                   onClick={() => {
@@ -775,22 +795,43 @@ export default function BibleStudio() {
                   }}
                   className="w-full py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer"
                 >
-                  <FileText className="w-5 h-5" /> Download Bedtime Bible Reader PDF
+                  <FileText className="w-5 h-5" /> Download Bedtime Bible Reader PDF (Free)
                 </button>
               )}
 
-              <a
-                href="https://csaonlineshop.gumroad.com/l/omwhyo?wanted=true"
-                target="_blank"
-                rel="noreferrer"
-                className="gumroad-button w-full py-3.5 px-6 rounded-2xl bg-stone-900 hover:bg-black text-white font-bold flex items-center justify-center gap-2 shadow-md"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <a
+                  href="https://csaonlineshop.gumroad.com/l/omwhyo?wanted=true"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="gumroad-button py-3 px-4 rounded-2xl bg-stone-900 hover:bg-black text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-400" /> Buy Starter Pack ($5)
+                </a>
+
+                <a
+                  href="#pricing"
+                  onClick={() => setQuotaModalOpen(false)}
+                  className="py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold flex items-center justify-center gap-1.5"
+                >
+                  <span>📋 Compare All 6 Plans</span>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setQuotaModalOpen(false);
+                  window.dispatchEvent(new Event('open-biby-signin'));
+                }}
+                className="w-full py-2.5 px-4 rounded-2xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-extrabold cursor-pointer transition-colors"
               >
-                <Sparkles className="w-5 h-5 text-amber-400" /> Unlock Starter Pack ($5) or Yearly Pass
-              </a>
+                🔑 Already Bought a Pass? Sign In / Enter License Key
+              </button>
 
               <button
                 onClick={() => setQuotaModalOpen(false)}
-                className="w-full py-2 text-stone-500 hover:text-stone-800 text-sm font-semibold cursor-pointer"
+                className="w-full py-1.5 text-stone-500 hover:text-stone-800 text-xs font-semibold cursor-pointer"
               >
                 Continue Reading Free Bible Story
               </button>

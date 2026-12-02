@@ -33,6 +33,7 @@ export interface GeneratedBibleStory {
   targetAge: "3-5" | "4-8" | "9-12";
   category: string;
   bibleTopic: string;
+  characterWardrobeAnchor: string;
   artStyle: ArtStyle;
   backgroundColor: string;
   fontFamily: string;
@@ -157,6 +158,7 @@ export function generateEmergencyBibleStory(
     targetAge: input.targetAge,
     category: categoryLabel,
     bibleTopic: topic,
+    characterWardrobeAnchor: anchor,
     artStyle,
     backgroundColor: "vanilla",
     fontFamily: "Fredoka",
@@ -190,7 +192,8 @@ CRITICAL RULES:
 3. For EACH of the 12 chapters provide:
    - "chapterTitle": Catchy 2 to 5 word chapter title.
    - "narrativeText": STRICTLY AT MOST 2 LINES of text (1 to 2 bite-sized sentences).
-   - "illustrationPrompt": Detailed, respectful, joyful children's book illustration prompt in "${chosenStyle}" style incorporating the consistent visual anchor: "${preset.visualAnchor}". Keep all scenes warm, bright, and kid-safe (never violent or frightening).
+   - "illustrationPrompt": Detailed, respectful, joyful children's book illustration prompt in "${chosenStyle}" style incorporating the EXACT locked character & wardrobe anchor verbatim: "${preset.visualAnchor}". Keep all scenes warm, bright, and kid-safe (never violent or frightening).
+   - ANCIENT BIBLICAL WARDROBE RULE: Every single chapter MUST keep the character in the EXACT SAME ancient woven linen tunic style, identical sleeve length, identical eye & hair color, and simple twisted brown hemp rope tied around the waist (never modern buckle belts, never backpacks, never changing outfits across chapters).
    - ANATOMY RULE: Always compose full complete figures with exactly two complete arms ending in natural hands — never cut off arms at the elbow and never place extra hands or limbs behind characters or giants.
 4. Also provide:
    - "scriptureRef": Exact Bible reference (e.g., "${preset.scriptureRef}").
@@ -311,6 +314,7 @@ Remember: Exactly 12 chapters, max 2 lines of narrative text per chapter, joyful
     targetAge: input.targetAge,
     category: categoryLabel,
     bibleTopic: topic,
+    characterWardrobeAnchor: preset.visualAnchor,
     artStyle: chosenStyle,
     backgroundColor: "vanilla",
     fontFamily: "Fredoka",

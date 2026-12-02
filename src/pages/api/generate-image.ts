@@ -5,7 +5,7 @@ export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const { prompt, style = "pixie", pageId } = await request.json();
+    const { prompt, style = "pixie", pageId, characterWardrobeAnchor = "" } = await request.json();
 
     if (!prompt) {
       return new Response(JSON.stringify({ success: false, error: "Prompt is required" }), {
@@ -34,12 +34,21 @@ export const POST: APIRoute = async ({ request }) => {
       styleModifier = ", vibrant 3D animated film style children's Bible scene, Pixar Disney inspired warm cinematic lighting, joyful expressive friendly characters, kid-safe smooth render";
     }
 
+    // Strict Ancient Biblical Era Wardrobe & Identity Consistency Lock:
+    // Ensures identical tunic cut, matching sleeves, brown hemp rope waist cord (never modern buckle belts or backpacks),
+    // and consistent eye color/hair from Chapter 1 to Chapter 12.
+    const wardrobePrefix = characterWardrobeAnchor.trim()
+      ? `LOCKED CHARACTER & WARDROBE (MUST STAY IDENTICAL): ${characterWardrobeAnchor.trim()}. SCENE ACTION: `
+      : "";
+
+    const ancientEraGuard =
+      "historically authentic ancient biblical era clothing throughout: simple woven linen tunics with matching identical sleeves, plain twisted brown hemp rope tied around the waist as a belt, woven cloaks and ancient leather sandals, strictly NO modern buckle belts, NO backpacks, NO buttons, NO zippers, NO modern shoes, NO mismatched sleeves, keep exact same hair color, eye color, and clothing design consistent";
+
     // Strict Human & Character Anatomical Guardrail:
-    // Prevents chopped forearms/hands, floating extra arms behind giants, or creepy proportions
     const anatomyGuard =
       "strictly anatomically correct complete human and animal proportions, every person has exactly two complete full-length arms ending in natural hands with five fingers, two legs, full unbroken limbs, no chopped or missing hands, no severed forearms, no extra hands or third arm appearing behind any character or giant, no floating limbs, natural joyful non-creepy faces";
 
-    const fullPrompt = `${prompt}${styleModifier}, ${anatomyGuard}, respectful joyful biblical children's art, completely kid-safe, full-bleed storybook scene, high quality, no text, no words, no letters, no borders`;
+    const fullPrompt = `${wardrobePrefix}${prompt}${styleModifier}, ${ancientEraGuard}, ${anatomyGuard}, respectful joyful biblical children's art, completely kid-safe, full-bleed storybook scene, high quality, no text, no words, no letters, no borders`;
 
     const IMAGE_MODELS = [
       "@cf/black-forest-labs/flux-1-schnell",
